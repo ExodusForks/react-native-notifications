@@ -2,14 +2,11 @@
 
 Handle all the aspects of push notifications for your app, including remote and local notifications, interactive notifications, silent notifications, and more.
 
-**All the native iOS notifications features are supported!** 
+**All the native iOS notifications features are supported!**
 
 _For information regarding proper integration with [react-native-navigation](https://github.com/wix/react-native-navigation), follow [this wiki](https://github.com/wix/react-native-notifications/wiki/Android:-working-with-RNN)._
 
-
 ### iOS
-
-<img src="https://s3.amazonaws.com/nrjio/interactive.gif" alt="Interactive notifications example" width=350/>
 
 - Remote (push) notifications
 - Local notifications
@@ -26,7 +23,6 @@ _For information regarding proper integration with [react-native-navigation](htt
 
 _Upcoming: local notifications, background-state Rx queue (iOS equivalent)_
 
-
 # Table of Content
 
 - [Installation and setup](./docs/installation.md) - Setting up the library in your app
@@ -37,6 +33,7 @@ _Upcoming: local notifications, background-state Rx queue (iOS equivalent)_
 - [Notifications layout control - Android (wiki page)](https://github.com/wix/react-native-notifications/wiki/Android:-Layout-Customization) - Learn how to fully customize your notifications layout on Android!
 
 # License
+
 The MIT License.
 
 See [LICENSE](LICENSE)
