@@ -1,6 +1,6 @@
 {
   "name": "@exodus/react-native-notifications",
-  "version": "4.4.0-exodus",
+  "version": "4.4.1-exodus",
   "description": "Advanced Push Notifications (Silent, interactive notifications) for iOS & Android",
   "license": "MIT",
   "keywords": [
@@ -23,7 +23,7 @@
   "scripts": {
     "build": "rm -rf ./lib/dist && tsc",
     "prerelease": "npm run build",
-    "release": "node ./scripts/release"
+    "release": "npm publish"
   },
   "nativePackage": true,
   "peerDependencies": {
