@@ -6,6 +6,7 @@ docs/
 docs_old/
 scripts/
 e2e/
+lib/src
 
 .eslintrc
 *.yml
@@ -16,3 +17,14 @@ android/build/
 .idea
 .history/
 .github/
+.buildkite/
+
+index.js
+*.config.js
+CHANGELOG.*
+.nvmrc
+CODEOWNERS
+.dockerignore
+tsconfig-strict.json
+tsconfig.json
+wallaby.js
