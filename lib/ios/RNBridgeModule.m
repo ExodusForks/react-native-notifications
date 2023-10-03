@@ -24,9 +24,11 @@ RCT_EXPORT_MODULE();
 }
 
 - (void)setBridge:(RCTBridge *)bridge {
+    BOOL notificationTapped = [[RNNotificationsStore sharedInstance] notificationTapped];
     _bridge = bridge;
-    if ([_bridge.launchOptions objectForKey:UIApplicationLaunchOptionsRemoteNotificationKey]) {
+    if ([_bridge.launchOptions objectForKey:UIApplicationLaunchOptionsRemoteNotificationKey] && notificationTapped == true) {
         [[RNNotificationsStore sharedInstance] setInitialNotification:[_bridge.launchOptions objectForKey:UIApplicationLaunchOptionsRemoteNotificationKey]];
+        [[RNNotificationsStore sharedInstance] setNotificationTapped:false];
     }
 }
 
@@ -114,4 +116,3 @@ RCT_EXPORT_METHOD(getDeliveredNotifications:(RCTPromiseResolveBlock)resolve reje
 #endif
 
 @end
-
