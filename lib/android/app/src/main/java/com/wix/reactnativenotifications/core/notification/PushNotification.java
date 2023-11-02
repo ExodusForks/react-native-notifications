@@ -116,6 +116,18 @@ public class PushNotification implements IPushNotification {
     }
 
     protected PushNotificationProps createProps(Bundle bundle) {
+        if (bundle != null) {
+            // pinpoint UI message sending compatibility
+            if (!bundle.containsKey("body") && bundle.containsKey("pinpoint.notification.body")) {
+                bundle.putString("body", bundle.getString("pinpoint.notification.body"));
+            }
+            if (!bundle.containsKey("title") && bundle.containsKey("pinpoint.notification.title")) {
+                bundle.putString("title", bundle.getString("pinpoint.notification.title"));
+            }
+            if (!bundle.containsKey("url") && bundle.containsKey("pinpoint.deeplink")) {
+                bundle.putString("url", bundle.getString("pinpoint.deeplink"));
+            }
+        }
         return new PushNotificationProps(bundle);
     }
 
