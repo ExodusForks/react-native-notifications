@@ -33,8 +33,12 @@
     return sharedInstance;
 }
 
-+ (void)startMonitorNotifications {
++ (void)startMonitorNotificationsWithLaunchOptions:(NSDictionary *)launchOptions; {
     [[self sharedInstance] startMonitorNotifications];
+    NSDictionary *notification = [launchOptions objectForKey:UIApplicationLaunchOptionsRemoteNotificationKey];
+    if (notification) {
+        [[RNNotificationsStore sharedInstance] setInitialNotification:notification];
+    }
 }
 
 + (void)startMonitorPushKitNotifications {
