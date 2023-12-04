@@ -1,6 +1,6 @@
 {
   "name": "@exodus/react-native-notifications",
-  "version": "4.6.0-exodus",
+  "version": "4.6.1-exodus",
   "description": "Advanced Push Notifications (Silent, interactive notifications) for iOS & Android",
   "license": "MIT",
   "keywords": [
