@@ -22,7 +22,11 @@
 }
 
 - (void)getInitialNotification:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
-  NSDictionary* initialNotification = [[RNNotificationsStore sharedInstance] initialNotification];
+  NSDictionary* initialNotification;
+  if([[RNNotificationsStore sharedInstance] notificationTapped]){
+    [[RNNotificationsStore sharedInstance] setNotificationTapped:NO];
+    initialNotification = [[RNNotificationsStore sharedInstance] initialNotification];
+  }
   [[RNNotificationsStore sharedInstance] setInitialNotification:nil];
   resolve(initialNotification);
 }

@@ -5,6 +5,7 @@
 @interface RNNotificationsStore : NSObject
 
 @property (nonatomic, retain) NSDictionary* initialNotification;
+@property BOOL notificationTapped;
 
 + (instancetype)sharedInstance;
 
