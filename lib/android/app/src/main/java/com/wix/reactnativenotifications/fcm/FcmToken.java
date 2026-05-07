@@ -88,12 +88,12 @@ public class FcmToken implements IFcmToken {
     }
 
     protected void sendTokenToJS() {
-        final ReactInstanceManager instanceManager = ((ReactApplication) mAppContext).getReactNativeHost().getReactInstanceManager();
-        ReactContext reactContext = instanceManager.getCurrentReactContext();
-
-        if (reactContext == null) {
-            // If the react context is not available, try to get the current context from the react host (RN0.76).
+        ReactContext reactContext;
+        if (com.facebook.react.BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
             reactContext = ((ReactApplication) mAppContext).getReactHost().getCurrentReactContext();
+        } else {
+            final ReactInstanceManager instanceManager = ((ReactApplication) mAppContext).getReactNativeHost().getReactInstanceManager();
+            reactContext = instanceManager.getCurrentReactContext();
         }
         // Note: Cannot assume react-context exists cause this is an async dispatched service.
         if (reactContext != null && reactContext.hasActiveReactInstance()) {
