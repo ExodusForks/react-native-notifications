@@ -42,8 +42,8 @@ public class PushNotification implements IPushNotification {
         public void onAppNotVisible() {
         }
     };
-    final private String DEFAULT_CHANNEL_ID = "channel_01";
-    final private String DEFAULT_CHANNEL_NAME = "Channel Name";
+    final private String DEFAULT_CHANNEL_ID = "exodus";
+    final private String DEFAULT_CHANNEL_NAME = "Exodus Default";
 
     public static IPushNotification get(Context context, Bundle bundle) {
         Context appContext = context.getApplicationContext();
@@ -118,6 +118,18 @@ public class PushNotification implements IPushNotification {
     }
 
     protected PushNotificationProps createProps(Bundle bundle) {
+        if (bundle != null) {
+            // pinpoint UI message sending compatibility
+            if (!bundle.containsKey("body") && bundle.containsKey("pinpoint.notification.body")) {
+                bundle.putString("body", bundle.getString("pinpoint.notification.body"));
+            }
+            if (!bundle.containsKey("title") && bundle.containsKey("pinpoint.notification.title")) {
+                bundle.putString("title", bundle.getString("pinpoint.notification.title"));
+            }
+            if (!bundle.containsKey("url") && bundle.containsKey("pinpoint.deeplink")) {
+                bundle.putString("url", bundle.getString("pinpoint.deeplink"));
+            }
+        }
         return new PushNotificationProps(bundle);
     }
 
