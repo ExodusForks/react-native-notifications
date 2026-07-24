@@ -44,6 +44,9 @@
     "pod-install": "pod install --project-directory=example/ios"
   },
   "nativePackage": true,
+  "dependencies": {
+    "tslib": "^2.0.0"
+  },
   "peerDependencies": {
     "react": "*",
     "react-native": "*"
