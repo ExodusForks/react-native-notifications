@@ -52,6 +52,11 @@ export class NotificationsRoot {
     this.android.registerRemoteNotifications();
   }
 
+  public registerRemoteNotificationsSilently() {
+    this.ios.registerRemoteNotificationsSilently();
+    this.android.registerRemoteNotifications();
+  }
+
   /**
    * postLocalNotification
    */
