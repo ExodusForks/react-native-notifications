@@ -11,6 +11,7 @@ interface NativeCommandsModule {
   postLocalNotification(notification: Notification, id: number): void;
   requestPermissions(options: NotificationPermissionOptions): void;
   abandonPermissions(): void;
+  registerRemoteNotificationsSilently(): void;
   refreshToken(): void;
   registerPushKit(): void;
   getBadgeCount(): Promise<number>;
@@ -49,6 +50,10 @@ export class NativeCommandsSender {
 
   abandonPermissions() {
     return this.nativeCommandsModule.abandonPermissions();
+  }
+
+  registerRemoteNotificationsSilently() {
+    return this.nativeCommandsModule.registerRemoteNotificationsSilently();
   }
 
   refreshToken() {

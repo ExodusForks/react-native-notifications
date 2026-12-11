@@ -19,6 +19,8 @@
 
 - (void)abandonPermissions;
 
+- (void)registerRemoteNotificationsSilently;
+
 - (void)registerPushKit;
 
 - (void)getBadgeCount:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject;

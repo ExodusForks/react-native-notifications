@@ -47,6 +47,10 @@
     [[UIApplication sharedApplication] unregisterForRemoteNotifications];
 }
 
+- (void)registerRemoteNotificationsSilently {
+    [[UIApplication sharedApplication] registerForRemoteNotifications];
+}
+
 - (void)registerPushKit {
     [RNNotifications startMonitorPushKitNotifications];
 }
