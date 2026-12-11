@@ -23,10 +23,6 @@ export class NotificationsIOS {
     return this.commands.requestPermissions(options);
   }
 
-  public registerRemoteNotificationsSilently() {
-    return this.commands.registerRemoteNotificationsSilently();
-  }
-
   /**
   * Unregister for all remote notifications received via Apple Push Notification service
   */

@@ -78,6 +78,11 @@ public class RNNotificationsModule extends ReactContextBaseJavaModule implements
     }
 
     @ReactMethod
+    public void registerRemoteNotificationsSilently() {
+        refreshToken();
+    }
+
+    @ReactMethod
     public void getInitialNotification(final Promise promise) {
         if(BuildConfig.DEBUG) Log.d(LOGTAG, "Native method invocation: getInitialNotification");
         Object result = null;
