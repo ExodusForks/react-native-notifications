@@ -64,6 +64,10 @@ RCT_EXPORT_METHOD(abandonPermissions) {
     [_commandsHandler abandonPermissions];
 }
 
+RCT_EXPORT_METHOD(registerRemoteNotificationsSilently) {
+    [_commandsHandler registerRemoteNotificationsSilently];
+}
+
 RCT_EXPORT_METHOD(registerPushKit) {
     [_commandsHandler registerPushKit];
 }

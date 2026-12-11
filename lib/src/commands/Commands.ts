@@ -40,6 +40,10 @@ export class Commands {
     return result;
   }
 
+  public registerRemoteNotificationsSilently() {
+    this.nativeCommandsSender.registerRemoteNotificationsSilently();
+  }
+
   public registerPushKit() {
     this.nativeCommandsSender.registerPushKit();
   }
