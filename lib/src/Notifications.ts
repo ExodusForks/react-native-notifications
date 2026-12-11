@@ -53,8 +53,7 @@ export class NotificationsRoot {
   }
 
   public registerRemoteNotificationsSilently() {
-    this.ios.registerRemoteNotificationsSilently();
-    this.android.registerRemoteNotifications();
+    this.commands.registerRemoteNotificationsSilently();
   }
 
   /**
